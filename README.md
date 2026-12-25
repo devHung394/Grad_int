@@ -28,3 +28,22 @@ Trang dùng Canvas 2D trong fallback.js để dựng cảnh phối cảnh. Phiê
 Tại **Lời chúc → Viết lời chúc**, khách có thể ký tên, viết tối đa 600 ký tự và đính kèm một ảnh JPEG, PNG hoặc WebP tối đa 15 MB. Trình duyệt thu nhỏ ảnh trước khi gửi. Khi mở tệp HTML trực tiếp, lời chúc chỉ là bản xem thử đến khi tải lại trang.
 
 Mở **Quản lý → Lời chúc** để xem ảnh, duyệt đăng, ẩn hoặc xóa bài. Khách tải lại trang sẽ thấy các bài đã duyệt. Lời nhắn trong xác nhận tham dự vẫn riêng tư. Hãy sao lưu cả thư mục DATA_DIR, bao gồm wishes.json và các ảnh wish-*.jpg. Khi triển khai cần có cả wishes.mjs bên cạnh server.mjs.
+
+## Triển khai Vercel + Supabase
+
+1. Trong Supabase, tạo dự án Free riêng cho LUMEN hoặc chọn dự án đã dành cho thiệp. Mở SQL Editor, chạy toàn bộ [supabase/setup.sql](supabase/setup.sql). Kiểm tra bảng `public.lumen_lists` có hai dòng `guests`, `wishes` và Storage có bucket riêng tư `lumen-wishes`. Bật Data API cho schema public. Không tạo chính sách đọc công khai cho bảng hoặc bucket.
+2. Đưa mã nguồn lên GitHub, gồm `api/lumen.js`, `handler.mjs`, `wishes.mjs`, `storage.mjs`, `vercel.json` và `dist/`. Không đưa thư mục data, tệp .env hoặc khóa bí mật lên GitHub.
+3. Trong Vercel, chọn Add New → Project, nhập kho GitHub, chọn Hobby và Framework Preset Other. Dùng thư mục gốc của kho. Cấu hình trong vercel.json phục vụ dist và chuyển /api/* vào Vercel Function. Không đặt npm start làm lệnh build.
+4. Thêm các biến sau vào môi trường Production của Vercel trước khi Deploy. Dùng dự án riêng nếu cần thử nghiệm Preview có quyền ghi.
+
+| Biến | Nguồn |
+| --- | --- |
+| SUPABASE_URL | Project URL từ Connect của Supabase, dạng https://PROJECT_REF.supabase.co |
+| SUPABASE_SECRET_KEY | Settings → API Keys → Secret keys, bắt đầu bằng sb_secret_ |
+| ADMIN_PASSWORD | Mật khẩu riêng tối thiểu 12 ký tự cho phần Quản lý, dùng chuỗi ASCII ngẫu nhiên dài |
+
+Không đặt khóa trong dist, không dùng khóa publishable thay cho secret. Sau khi đổi biến, triển khai lại. Vercel không cần DATA_DIR hoặc PORT.
+
+5. Mở /api/health để kiểm tra định tuyến. Sau đó mở Quản lý, tạo một khách thử, mở /moi/<slug> trên cửa sổ riêng, gửi xác nhận và một lời chúc kèm ảnh. Kiểm tra ảnh chỉ hiện sau khi duyệt và còn sau khi tải lại. Xóa dữ liệu thử trước khi chia sẻ.
+
+Máy chủ chạy npm start vẫn dùng tệp trên máy. Dữ liệu trong data/ không tự chuyển lên Supabase. Hai danh sách trên đám mây dùng JSONB theo phiên bản, phù hợp cho thiệp cá nhân. Mỗi lần sửa sẽ đọc và cập nhật cả danh sách tương ứng. Giới hạn lượt gửi trong bộ nhớ áp dụng riêng theo từng tiến trình. Chạy node --test để kiểm tra cục bộ và mô phỏng Supabase.

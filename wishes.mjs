@@ -1,32 +1,6 @@
 import {randomUUID} from 'node:crypto';
-import {readFile, writeFile, rename, unlink} from 'node:fs/promises';
-import path from 'node:path';
 
-export async function openGuestbook({dataDir,auth,json,body,invalid}) {
-  const file = path.join(dataDir,'wishes.json');
-  const photoPath = id => path.join(dataDir,'wish-'+id+'.jpg');
-  let entries = [];
-  try {
-    entries = JSON.parse(await readFile(file,'utf8'));
-    if (!Array.isArray(entries)) throw Error('Sổ lời chúc không hợp lệ.');
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
-  }
-
-  let queue = Promise.resolve();
-  function commit(change) {
-    const task = queue.then(async () => {
-      const next = entries.slice();
-      const result = await change(next);
-      await writeFile(file+'.tmp',JSON.stringify(next),{mode:0o600});
-      await rename(file+'.tmp',file);
-      entries = next;
-      return result;
-    });
-    queue = task.catch(()=>{});
-    return task;
-  }
-
+export function openGuestbook({wishes,photos,auth,json,body,invalid,clientIP}) {
   const visitors = new Map();
   function rateLimit(ip) {
     const now = Date.now();
@@ -41,11 +15,13 @@ export async function openGuestbook({dataDir,auth,json,body,invalid}) {
     if (admin && !auth(req,res)) return;
     const [,id,photo] = pathname.match(/\/wishes(?:\/([a-f0-9-]{36})(\/photo)?)?$/) || [];
     if (!id && !pathname.endsWith('/wishes')) invalid('Không tìm thấy trang.',404);
-    if (!id && req.method==='GET')
+    if (!id && req.method==='GET') {
+      const entries=await wishes.list();
       return json(res,200,admin ? entries : entries.filter(e=>e.published));
+    }
 
     if (!admin && !id && req.method==='POST') {
-      rateLimit(req.socket.remoteAddress);
+      rateLimit(clientIP(req));
       const input = await body(req,750000);
       const name = typeof input.name==='string' && input.name.trim();
       const message = typeof input.message==='string' && input.message.trim();
@@ -60,22 +36,22 @@ export async function openGuestbook({dataDir,auth,json,body,invalid}) {
             bytes.readUInt16BE(bytes.length-2)!==0xffd9) invalid('Ảnh không hợp lệ hoặc quá lớn.');
       }
       const entry={id:randomUUID(),name,message,photo:!!bytes,published:false,at:new Date().toISOString()};
+      if (bytes) await photos.put(entry.id,bytes);
       try {
-        await commit(async next=>{
+        await wishes.update(next=>{
           if (next.filter(e=>!e.published).length>=500) invalid('Sổ đang chờ Hưng duyệt. Vui lòng thử lại sau.',503);
-          if (bytes) await writeFile(photoPath(entry.id),bytes,{mode:0o600,flag:'wx'});
           next.unshift(entry);
         });
       } catch(err) {
-        if (bytes && err.code!=='EEXIST') await unlink(photoPath(entry.id)).catch(()=>{});
+        if (bytes) await photos.remove(entry.id).catch(()=>{});
         throw err;
       }
       return json(res,201,{ok:true});
     }
     if (photo && req.method==='GET') {
-      const entry=entries.find(e=>e.id===id && (admin || e.published));
+      const entry=(await wishes.list()).find(e=>e.id===id && (admin || e.published));
       if (!entry?.photo) invalid('Không tìm thấy ảnh.',404);
-      const bytes=await readFile(photoPath(entry.id));
+      const bytes=await photos.get(entry.id);
       if (admin) return json(res,200,'data:image/jpeg;base64,'+bytes.toString('base64'));
       res.writeHead(200,{'Content-Type':'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
       return res.end(bytes);
@@ -84,13 +60,13 @@ export async function openGuestbook({dataDir,auth,json,body,invalid}) {
       const remove=req.method==='DELETE';
       const published=remove ? false : (await body(req)).published;
       if (typeof published!=='boolean') invalid('Trạng thái không hợp lệ.');
-      const entry=await commit(next=>{
+      const entry=await wishes.update(next=>{
         const i=next.findIndex(e=>e.id===id);
         if (i<0) invalid('Không tìm thấy lời chúc.',404);
         if (remove) return next.splice(i,1)[0];
         next[i]={...next[i],published};
       });
-      if (entry?.photo) await unlink(photoPath(id)).catch(err=>{if(err.code!=='ENOENT')throw err});
+      if (entry?.photo) await photos.remove(id);
       return json(res,200,{ok:true});
     }
     invalid('Phương thức không được hỗ trợ.',405);
