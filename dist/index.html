@@ -1,41 +1,288 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071326"><meta name="description" content="LUMEN – Thư mời lễ tốt nghiệp của Nông Quốc Hưng · 09.01.2027"><title>LUMEN — Nông Quốc Hưng · Graduation 2027</title><link rel="stylesheet" href="/style.css"></head>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#071326">
+    <meta name="description" content="LUMEN – Thư mời lễ tốt nghiệp của Nông Quốc Hưng · 09.01.2027">
+    <title>LUMEN — Nông Quốc Hưng · Lễ tốt nghiệp 2027</title>
+    <script>if (location.pathname.startsWith('/moi/')) { const base = document.createElement('base'); base.href = '/'; document.head.append(base) }</script>
+    <link rel="stylesheet" href="style.css?v=5.2.0">
+</head>
+
 <body>
-<div id="world-fallback" aria-hidden="true"></div><canvas id="world" aria-hidden="true"></canvas><div class="cinema-shade" aria-hidden="true"></div><div class="screen-grain" aria-hidden="true"></div>
-<div id="scroll-progress"></div>
-<header class="masthead"><button class="brand" data-go="home" aria-label="Về đầu trang"><span class="brand-mark"><span></span></span><span><strong>LUMEN<span>.</span></strong><small>NÔNG QUỐC HƯNG</small></span></button><nav aria-label="Điều hướng"><button data-go="letter">Thư mời</button><button data-go="ceremony">Buổi lễ</button><button data-go="album">Album ảnh</button></nav><div class="head-actions"><button id="theme" class="theme-toggle" aria-pressed="false" aria-label="Chuyển chế độ ngày"><span class="theme-indicator"></span><span>Night</span><span>Day</span></button><button id="studio-open" class="studio-button">Studio</button></div></header>
-<aside class="chapter-rail" aria-label="Chuyển phân cảnh"><div class="rail-line"></div><button data-go="home" aria-label="Mở đầu" class="active"><span>01</span><i></i></button><button data-go="letter" aria-label="Thư mời"><span>02</span><i></i></button><button data-go="ceremony" aria-label="Buổi lễ"><span>03</span><i></i></button><button data-go="rsvp-section" aria-label="Xác nhận"><span>04</span><i></i></button><button data-go="album" aria-label="Album ảnh"><span>05</span><i></i></button></aside>
-<main>
-<section id="home" class="chapter" data-chapter="0"><div class="chapter-inner"><div class="content">
-<div class="invited"><span class="live-dot"></span> Kính gửi <strong class="recipient">Anh em Tí đi ăn xiên bẩn</strong>
-</strong></div>
-<div class="hero-heading"><h1><span>Into the</span><br><em>light<span>.</span></em></h1></div>
-<p class="lede">Có những đích đến không phải là kết thúc,<br>mà là ánh sáng dẫn ta đến một khởi đầu mới.</p>
-<div class="identity"><div><strong>Nông Quốc Hưng</strong><span>Kỹ sư Công nghệ thông tin · HCMUTE</span></div><span class="identity-date">09 / 01 / 2027</span></div>
-<button data-go="letter" class="primary-button"><span>Mở thư mời</span><i>↗</i></button>
-</div></div></section>
-<section id="letter" class="chapter" data-chapter="1"><div class="chapter-inner"><div class="content"><div class="scene-label"><i></i> THƯ MỜI DÀNH RIÊNG</div><h2>Dear<br><em>you<span>.</span></em></h2><div class="letter-panel"><p class="tiny">KÍNH GỬI</p><h3 class="recipient"> Anh em Tí đi ăn xiên bẩn</h3><p id="guest-note" class="guest-note" hidden></p><p>Mình trân trọng mời bạn đến chia vui trong ngày lễ tốt nghiệp, dấu mốc ý nghĩa trên hành trình trở thành kỹ sư Công nghệ thông tin.</p><p>Sự hiện diện của bạn sẽ làm cho khoảnh khắc này trở nên trọn vẹn hơn.</p><span class="signature">Quốc Hưng</span><button id="save-ticket" class="text-button">Lưu thiệp mời dạng ảnh <span>↓</span></button></div></div></div></section>
-<section id="ceremony" class="chapter" data-chapter="2"><div class="chapter-inner"><div class="content"><div class="scene-label"><i></i> SAVE THE DATE</div><h2>Meet me<br><em>there<span>.</span></em></h2><div class="date-title">09<span>.</span>01<span>.</span>2027</div><div class="countdown"><div><strong id="day-count">00</strong><span>Ngày</span></div><div><strong id="hour-count">00</strong><span>Giờ</span></div><div><strong id="min-count">00</strong><span>Phút</span></div><div><strong id="sec-count">00</strong><span>Giây</span></div></div><p id="count-note" class="count-note">Đếm ngược đến đầu ngày 09/01/2027 theo giờ Việt Nam.</p><div class="event-info"><p><strong>Thứ Bảy · 10g30</strong></p><p>Trường Đại học Công nghệ Kỹ thuật TP.HCM<br>Số 1, Võ Văn Ngân, phường Thủ Đức, TP.HCM</p></div><div class="event-buttons"><button id="calendar" class="text-button">Lưu lịch <span>＋</span></button><a href="https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+K%E1%BB%B9+thu%E1%BA%ADt+TP.HCM+1+V%C3%B5+V%C4%83n+Ng%C3%A2n" target="_blank" rel="noopener noreferrer" class="text-button">Chỉ đường <span>↗</span></a></div></div></div></section>
-<section id="rsvp-section" class="chapter" data-chapter="3"><div class="chapter-inner"><div class="content"><div class="scene-label"><i></i> LỜI HẸN</div><h2>See you<br><em>in the light<span>.</span></em></h2><p class="lede">Hẹn gặp <strong class="recipient">Anh em Tí đi ăn xiên bẩn</strong> vào ngày 09.01.2027.</p><button id="rsvp-open" class="primary-button"><span>Xác nhận tham dự</span><i>↗</i></button><button data-go="album" class="text-button return-home">Xem album ảnh <span>↓</span></button></div></div></section>
-<section id="album" class="chapter album-chapter" data-chapter="4" aria-labelledby="album-title">
-<div class="album-inner">
-<div class="album-intro"><div><div class="scene-label"><i></i> ALBUM TỐT NGHIỆP</div><h2 id="album-title">Moments<br><em>to remember<span>.</span></em></h2></div><p class="album-lede">Lưu giữ những khoảnh khắc đáng nhớ.<br><span>Chạm vào ảnh để xem toàn màn hình.</span></p></div>
-<div class="album-grid">
-<button type="button" class="photo-card photo-wide" data-photo="0" aria-label="Xem ảnh tốt nghiệp 1"><img src="/album-01.webp" alt="Hưng trong lễ phục tốt nghiệp tại khuôn viên trường, giơ bằng tốt nghiệp" width="1800" height="1200" loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
-<button type="button" class="photo-card" data-photo="1" aria-label="Xem ảnh tốt nghiệp 2"><img src="/album-02.webp" alt="Hưng mỉm cười với bằng tốt nghiệp bên cửa kính" width="1200" height="1800" loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
-<button type="button" class="photo-card" data-photo="2" aria-label="Xem ảnh tốt nghiệp 3"><img src="/album-03.webp" alt="Hưng trong lễ phục, cầm bằng tốt nghiệp" width="1200" height="1800" loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
-<button type="button" class="photo-card" data-photo="3" aria-label="Xem ảnh tốt nghiệp 4"><img src="/album-04.webp" alt="Hưng với mũ tốt nghiệp và sash đỏ" width="1024" height="1536" loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
-</div>
-<div class="album-footer"><div><span class="album-sign">Quốc Hưng.</span><span>09.01.2027 · HCMUTE</span></div><button type="button" class="text-button" data-go="home">Về đầu thiệp <span>↑</span></button></div>
-</div></section>
-</main><button id="light-touch" class="light-touch" aria-label="Tạo hiệu ứng ánh sáng"><i>✦</i><span>Chạm vào ánh sáng</span></button><div class="scroll-ui"><span id="scene-count">01</span><div class="progress-track"><div id="scene-progress"></div></div><span>05</span><button id="scroll-next" aria-label="Phân cảnh tiếp theo">↓</button></div><div class="scroll-hint"><span></span> CUỘN ĐỂ DI CHUYỂN</div>
-<dialog id="photo-dialog" class="photo-dialog" aria-label="Xem album tốt nghiệp">
-<div class="lightbox-tools"><span id="photo-count" aria-live="polite">1 / 4</span><button class="close lb-close" data-close="photo-dialog" aria-label="Đóng album ảnh">×</button></div>
-<div class="lightbox-display"><button type="button" class="lb-nav lb-prev" id="photo-prev" aria-label="Ảnh trước">‹</button><img id="photo-full" alt=""><button type="button" class="lb-nav lb-next" id="photo-next" aria-label="Ảnh tiếp theo">›</button></div>
-<div class="lightbox-thumbs" id="photo-thumbs" aria-label="Chọn ảnh"></div></dialog>
-<dialog id="studio"><div class="dialog-head"><div><p class="small-label">INVITATION STUDIO</p><h2>Thư mời cá nhân</h2></div><button class="close" data-close="studio" aria-label="Đóng">×</button></div>
-<form id="studio-auth" hidden><p>Nhập mật khẩu quản trị để mở studio.</p><label for="admin-password">Mật khẩu</label><input type="password" id="admin-password" required autocomplete="current-password"><button class="main-button" type="submit">Đăng nhập</button></form>
-<div id="studio-body"><div class="studio-tabs" role="tablist"><button type="button" role="tab" data-tab="create" aria-selected="true">Tạo thư</button><button type="button" role="tab" data-tab="list" aria-selected="false">Danh sách khách (<span id="guest-count">0</span>)</button></div><div id="create-tab"><p class="modal-info">Tên và lời nhắn sẽ xuất hiện riêng trên website khi khách mở liên kết.</p><form id="guest-form"><label for="guest-name">Tên khách mời</label><input id="guest-name" required maxlength="80" placeholder="Ví dụ: Anh Minh"><label for="guest-message">Lời nhắn riêng</label><textarea id="guest-message" maxlength="360" rows="3" placeholder="Lời nhắn dành riêng cho khách"></textarea><label for="guest-tag">Nhóm khách</label><select id="guest-tag"><option>Bạn bè</option><option>Gia đình</option><option>Thầy cô</option><option>Đồng nghiệp</option><option>Khác</option></select><button class="main-button" type="submit">Tạo thư mời</button></form><div id="guest-result" hidden class="result"><label for="guest-link">Đường dẫn cá nhân</label><input readonly id="guest-link"><div class="action-row"><button class="small-button" id="copy-link">Sao chép</button><a class="main-button" id="preview-link" target="_blank" rel="noopener">Xem thư</a></div><p class="modal-info" id="link-note">Bản thử nghiệm: link dùng trên thiết bị hiện tại; cần triển khai website để gửi khách. Không đưa thông tin nhạy cảm vào thư.</p></div></div><div id="list-tab" hidden><div class="action-row"><p id="list-mode" class="modal-info">Lưu trên trình duyệt này.</p><button class="small-button" id="export-list">Xuất CSV</button></div><div id="guest-list"></div></div></div><p id="studio-status" class="status" role="status"></p></dialog>
-<dialog id="rsvp-modal"><div class="dialog-head"><div><p class="small-label">RSVP</p><h2>Hẹn gặp bạn</h2></div><button class="close" data-close="rsvp-modal" aria-label="Đóng">×</button></div><p class="modal-info" id="rsvp-intro">Soạn lời xác nhận để gửi trực tiếp cho Hưng. Bản xem thử chưa gửi dữ liệu lên máy chủ.</p><form id="rsvp-form"><label for="rsvp-name">Tên của bạn</label><input required maxlength="80" id="rsvp-name"><fieldset><legend>Bạn có thể tham dự?</legend><label class="radio-option"><input type="radio" name="attend" value="Mình sẽ tham dự." checked> Mình sẽ tham dự</label><label class="radio-option"><input type="radio" name="attend" value="Mình chưa chắc chắn."> Chưa chắc chắn</label><label class="radio-option"><input type="radio" name="attend" value="Mình không thể tham dự."> Không thể tham dự</label></fieldset><label for="rsvp-wish">Lời chúc</label><textarea id="rsvp-wish" maxlength="400" rows="3" placeholder="Gửi đến Hưng..."></textarea><button class="main-button" id="rsvp-submit" type="submit">Soạn lời xác nhận</button></form><div id="rsvp-result" class="result" hidden><textarea readonly rows="4" id="rsvp-copy" aria-label="Lời xác nhận"></textarea><button class="small-button" id="copy-rsvp">Sao chép lời xác nhận</button></div></dialog>
-<div id="toast" class="toast" role="status"></div>
-<script src="/fallback.js"></script><script>window.startLumenFallback();</script><script src="/app.js"></script></body></html>
+    <div id="world-fallback" aria-hidden="true"></div><canvas id="world" aria-hidden="true"></canvas>
+    <div class="cinema-shade" aria-hidden="true"></div>
+    <div class="screen-grain" aria-hidden="true"></div>
+    <div id="scroll-progress"></div>
+    <header class="masthead"><button class="brand" data-go="home" aria-label="Về đầu trang"><span
+                class="brand-mark"><span></span></span><span><strong>LUMEN<span>.</span></strong><small>NÔNG QUỐC
+                    HƯNG</small></span></button>
+        <nav aria-label="Điều hướng"><button data-go="letter">Thư mời</button><button data-go="ceremony">Buổi
+                lễ</button><button data-go="wishes">Lời chúc</button><button data-go="album">Ảnh kỷ niệm</button></nav>
+        <div class="head-actions"><button id="theme" class="theme-toggle" aria-pressed="false"
+                aria-label="Chuyển chế độ ngày"><span
+                    class="theme-indicator"></span><span>Đêm</span><span>Ngày</span></button><button id="studio-open"
+                class="studio-button">Quản lý</button></div>
+    </header>
+    <aside class="chapter-rail" aria-label="Chuyển phân cảnh">
+        <div class="rail-line"></div><button data-go="home" aria-label="Mở đầu"
+            class="active"><span>01</span><i></i></button><button data-go="letter"
+            aria-label="Thư mời"><span>02</span><i></i></button><button data-go="ceremony"
+            aria-label="Buổi lễ"><span>03</span><i></i></button><button data-go="rsvp-section"
+            aria-label="Xác nhận"><span>04</span><i></i></button><button data-go="wishes" aria-label="Lời chúc"><span>05</span><i></i></button><button data-go="album"
+            aria-label="Ảnh kỷ niệm"><span>06</span><i></i></button>
+    </aside>
+    <main>
+        <section id="home" class="chapter" data-chapter="0">
+            <div class="chapter-inner">
+                <div class="content">
+                    <div class="invited"><span class="live-dot"></span> Kính gửi <strong class="recipient">Quý người
+                            thân/thầy/cô/Anh/Chị/Em bạn bè</strong></div>
+                    <div class="hero-heading">
+                        <h1><span>Thư mời</span> <em>tốt nghiệp<span>.</span></em></h1>
+                    </div>
+                    <p class="lede">Có những đích đến không phải là kết thúc, <br>mà là ánh sáng dẫn ta đến một khởi đầu
+                        mới.</p>
+                    <div class="identity">
+                        <div><strong>Nông Quốc Hưng</strong><span>Kỹ sư Công nghệ thông tin · HCMUTE</span></div><span
+                            class="identity-date">09 / 01 / 2027</span>
+                    </div>
+                    <button data-go="letter" class="primary-button"><span>Mở thư mời</span><i>↗</i></button>
+                </div>
+            </div>
+        </section>
+        <section id="letter" class="chapter" data-chapter="1">
+            <div class="chapter-inner">
+                <div class="content">
+                    <div class="scene-label"><i></i> THƯ MỜI TỐT NGHIỆP</div>
+                    <h2>Thương <em>mời<span>.</span></em></h2>
+                    <div class="letter-panel">
+                        <p class="tiny">KÍNH GỬI</p>
+                        <h3 class="recipient">Quý người thân/thầy/cô/Anh/Chị/Em bạn bè</h3>
+                        <p id="guest-note" class="guest-note" hidden></p>
+                        <p>Sau những năm tháng học tập, Hưng đã hoàn thành hành trình trở thành kỹ sư Công nghệ thông
+                            tin.</p>
+                        <p>Hưng rất mong được cùng mọi người chung vui và lưu lại một tấm ảnh trong ngày lễ tốt nghiệp.
+                        </p><span class="signature">Quốc Hưng</span><button id="save-ticket" class="text-button">Tải ảnh
+                            thiệp mời <span>↓</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="ceremony" class="chapter" data-chapter="2">
+            <div class="chapter-inner">
+                <div class="content">
+                    <div class="scene-label"><i></i> THỜI GIAN VÀ ĐỊA ĐIỂM</div>
+                    <h2>Thông tin <em>buổi lễ<span>.</span></em></h2>
+                    <div class="date-title">09<span>.</span>01<span>.</span>2027</div>
+                    <div class="countdown">
+                        <div><strong id="day-count">00</strong><span>Ngày</span></div>
+                        <div><strong id="hour-count">00</strong><span>Giờ</span></div>
+                        <div><strong id="min-count">00</strong><span>Phút</span></div>
+                        <div><strong id="sec-count">00</strong><span>Giây</span></div>
+                    </div>
+                    <p id="count-note" class="count-note">Đếm ngược đến 10g30 ngày 09/01/2027 (giờ Việt Nam).</p>
+                    <div class="event-info">
+                        <p><strong>Thứ Bảy · 10g30 – 12g00</strong></p>
+                        <p>Trường Đại học Công nghệ Kỹ thuật TP.HCM<br>Số 1, Võ Văn Ngân, phường Thủ Đức, TP.HCM</p>
+                    </div>
+                    <div class="event-buttons"><button id="calendar" class="text-button">Lưu lịch
+                            <span>＋</span></button><a
+                            href="https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+K%E1%BB%B9+thu%E1%BA%ADt+TP.HCM+1+V%C3%B5+V%C4%83n+Ng%C3%A2n"
+                            target="_blank" rel="noopener noreferrer" class="text-button">Chỉ đường <span>↗</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="rsvp-section" class="chapter" data-chapter="3">
+            <div class="chapter-inner">
+                <div class="content">
+                    <div class="scene-label"><i></i> LỜI HẸN</div>
+                    <h2>Hẹn <em>gặp nhau<span>.</span></em></h2>
+                    <p class="lede">Hẹn gặp <strong class="recipient">Quý người thân/thầy/cô/Anh/Chị/Em bạn bè</strong>
+                        vào ngày 09.01.2027.</p><button id="rsvp-open" class="primary-button"><span>Xác nhận tham
+                            dự</span><i>↗</i></button><button data-go="wishes" class="text-button return-home">Gửi lời chúc <span>↓</span></button>
+                </div>
+            </div>
+        </section>
+        <section id="wishes" class="chapter wish-section" data-chapter="4" aria-labelledby="wish-title">
+            <div class="wish-inner">
+                <div class="wish-head">
+                    <div>
+                        <div class="scene-label"><i></i> SỔ LƯU BÚT</div>
+                        <h2 id="wish-title">Lời chúc <em>gửi Hưng<span>.</span></em></h2>
+                        <p>Một lời nhắn, một tấm hình, một kỷ niệm của chúng mình.</p>
+                    </div>
+                    <button id="write-wish" class="primary-button">Viết lời chúc <i>✎</i></button>
+                </div>
+                <div id="wish-cards" aria-live="polite"></div>
+                <div id="wish-empty">
+                    <div class="wish-envelope" aria-hidden="true"><span>✦</span></div>
+                    <p id="wish-empty-text">Hưng đang chờ những dòng lưu bút đầu tiên.</p>
+                    <button class="text-button" id="first-wish">Gửi một lời nhắn <span>↗</span></button>
+                </div>
+                <div class="wish-foot">
+                    <button class="text-button" id="wish-more" hidden>Xem thêm lời chúc ↓</button>
+                    <button class="text-button" data-go="album">Xem ảnh kỷ niệm <span>↓</span></button>
+                </div>
+            </div>
+        </section>
+        <section id="album" class="chapter album-chapter" data-chapter="5" aria-labelledby="album-title">
+            <div class="album-inner">
+                <div class="album-intro">
+                    <div>
+                        <div class="scene-label"><i></i> ẢNH TỐT NGHIỆP</div>
+                        <h2 id="album-title">Khoảnh khắc <em>đáng nhớ<span>.</span></em></h2>
+                    </div>
+                    <p class="album-lede">Một vài kỷ niệm dưới mái trường.<br><span>Chạm vào ảnh để xem toàn màn
+                            hình.</span></p>
+                </div>
+                <div class="album-grid">
+                    <button type="button" class="photo-card photo-wide" data-photo="0"
+                        aria-label="Xem ảnh tốt nghiệp 1"><img src="album-01.webp"
+                            alt="Hưng trong lễ phục tốt nghiệp tại khuôn viên trường, giơ bằng tốt nghiệp" width="1800"
+                            height="1200" loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
+                    <button type="button" class="photo-card" data-photo="1" aria-label="Xem ảnh tốt nghiệp 2"><img
+                            src="album-02.webp" alt="Hưng mỉm cười với bằng tốt nghiệp bên cửa kính" width="1200"
+                            height="1800" loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
+                    <button type="button" class="photo-card" data-photo="2" aria-label="Xem ảnh tốt nghiệp 3"><img
+                            src="album-03.webp" alt="Hưng trong lễ phục, cầm bằng tốt nghiệp" width="1200" height="1800"
+                            loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
+                    <button type="button" class="photo-card" data-photo="3" aria-label="Xem ảnh tốt nghiệp 4"><img
+                            src="album-04.webp" alt="Hưng với mũ tốt nghiệp và dải băng đỏ" width="1024" height="1536"
+                            loading="lazy" decoding="async"><span class="photo-expand">↗</span></button>
+                </div>
+                <div class="album-footer">
+                    <div><span class="album-sign">Quốc Hưng.</span><span>09.01.2027 · HCMUTE</span></div><button
+                        type="button" class="text-button" data-go="home">Về đầu thiệp <span>↑</span></button>
+                </div>
+            </div>
+        </section>
+    </main><button id="light-touch" class="light-touch" aria-label="Tạo hiệu ứng ánh sáng"><i>✦</i><span>Chạm vào ánh
+            sáng</span></button>
+    <div class="scroll-ui"><span id="scene-count">01</span>
+        <div class="progress-track">
+            <div id="scene-progress"></div>
+        </div><span>06</span><button id="scroll-next" aria-label="Phân cảnh tiếp theo">↓</button>
+    </div>
+    <div class="scroll-hint"><span></span> CUỘN ĐỂ DI CHUYỂN</div>
+    <dialog id="photo-dialog" class="photo-dialog" aria-label="Xem ảnh tốt nghiệp">
+        <div class="lightbox-tools"><span id="photo-count" aria-live="polite">1 / 4</span><button class="close lb-close"
+                data-close="photo-dialog" aria-label="Đóng ảnh">×</button></div>
+        <div class="lightbox-display"><button type="button" class="lb-nav lb-prev" id="photo-prev"
+                aria-label="Ảnh trước">‹</button><img id="photo-full" alt=""><button type="button"
+                class="lb-nav lb-next" id="photo-next" aria-label="Ảnh tiếp theo">›</button></div>
+        <div class="lightbox-thumbs" id="photo-thumbs" aria-label="Chọn ảnh"></div>
+    </dialog>
+    <dialog id="studio">
+        <div class="dialog-head">
+            <div>
+                <p class="small-label">QUẢN LÝ THIỆP MỜI</p>
+                <h2>Thư mời cá nhân</h2>
+            </div><button class="close" data-close="studio" aria-label="Đóng">×</button>
+        </div>
+        <form id="studio-auth" hidden>
+            <p>Nhập mật khẩu quản trị để quản lý thiệp.</p><label for="admin-password">Mật khẩu</label><input
+                type="password" id="admin-password" required autocomplete="current-password"><button class="main-button"
+                type="submit">Đăng nhập</button>
+        </form>
+        <div id="studio-body">
+            <div class="studio-tabs" role="tablist"><button type="button" role="tab" data-tab="create"
+                    aria-selected="true">Tạo thiệp</button><button type="button" role="tab" data-tab="list"
+                    aria-selected="false">Danh sách khách (<span id="guest-count">0</span>)</button>
+                <button type="button" role="tab" data-tab="wishes" aria-selected="false">Lời chúc</button>
+            </div>
+            <div id="wishes-tab" hidden>
+                <p class="modal-info">Chỉ những lời chúc đã duyệt mới xuất hiện trong sổ lưu bút.</p>
+                <div id="wish-review"></div>
+            </div>
+            <div id="create-tab">
+                <details id="bulk" hidden>
+                    <summary>Nhập danh sách khách mời</summary>
+                    <p class="modal-info">Chọn tệp TXT hoặc CSV một cột, mã hóa UTF-8, mỗi dòng một tên (tối đa 500
+                        khách). Mỗi dòng tạo một thiệp mới, kể cả khi trùng tên.</p>
+                    <input type="file" id="names-file" accept=".csv,.txt" aria-label="Danh sách khách mời">
+                    <button type="button" class="main-button" id="import-names">Tạo thiệp từ danh sách</button>
+                </details>
+                <p class="modal-info">Tên và lời nhắn sẽ xuất hiện riêng trên thiệp khi khách mở liên kết.</p>
+                <form id="guest-form"><label for="guest-name">Tên khách mời</label><input id="guest-name" required
+                        maxlength="80" placeholder="Ví dụ: Anh Minh"><label for="guest-message">Lời nhắn
+                        riêng</label><textarea id="guest-message" maxlength="360" rows="3"
+                        placeholder="Lời nhắn dành riêng cho khách"></textarea><label for="guest-tag">Nhóm
+                        khách</label><select id="guest-tag">
+                        <option>Bạn bè</option>
+                        <option>Gia đình</option>
+                        <option>Thầy cô</option>
+                        <option>Đồng nghiệp</option>
+                        <option>Khác</option>
+                    </select><button class="main-button" type="submit">Tạo thiệp mời</button></form>
+                <div id="guest-result" hidden class="result"><label for="guest-link">Đường dẫn cá nhân</label><input
+                        readonly id="guest-link">
+                    <div class="action-row"><button class="small-button" id="copy-link">Sao chép</button><a
+                            class="main-button" id="preview-link" target="_blank" rel="noopener">Xem thiệp</a></div>
+                    <p class="modal-info" id="link-note">Đây là liên kết xem thử trên thiết bị này. Không đưa thông tin
+                        nhạy cảm vào thư.</p>
+                </div>
+            </div>
+            <div id="list-tab" hidden>
+                <div class="action-row">
+                    <p id="list-mode" class="modal-info">Lưu trên trình duyệt này.</p><button class="small-button"
+                        id="export-list">Xuất CSV</button>
+                </div>
+                <div id="guest-list"></div>
+            </div>
+        </div>
+        <p id="studio-status" class="status" role="status"></p>
+    </dialog>
+    <dialog id="wish-modal" aria-labelledby="wish-heading">
+        <div class="dialog-head">
+            <div><p class="small-label">SỔ LƯU BÚT</p><h2 id="wish-heading">Gửi Hưng</h2></div>
+            <button class="close" data-close="wish-modal" aria-label="Đóng">×</button>
+        </div>
+        <form id="wish-form">
+            <label for="wish-name">Tên hiển thị</label>
+            <input id="wish-name" required maxlength="80" autocomplete="name" placeholder="Bạn muốn ký tên thế nào?">
+            <label for="wish-message">Lời chúc</label>
+            <textarea id="wish-message" required rows="4" maxlength="600" placeholder="Viết vài dòng cho Hưng trong ngày tốt nghiệp…"></textarea>
+            <label for="wish-photo">Ảnh kỷ niệm (không bắt buộc)</label>
+            <input id="wish-photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <div id="wish-preview" hidden>
+                <img alt="Ảnh kỷ niệm đã chọn"><button type="button" class="text-button" id="wish-remove">Bỏ ảnh</button>
+            </div>
+            <p id="wish-notice" class="modal-info">Tên, lời chúc và ảnh sẽ hiển thị công khai sau khi Hưng duyệt. Hãy chọn ảnh mà mọi người trong hình đồng ý chia sẻ.</p>
+            <button id="wish-send" class="main-button" type="submit">Gửi lời chúc</button>
+        </form>
+        <p id="wish-status" class="status" role="status"></p>
+    </dialog>
+    <dialog id="rsvp-modal">
+        <div class="dialog-head">
+            <div>
+                <p class="small-label">XÁC NHẬN THAM DỰ</p>
+                <h2>Hẹn gặp bạn</h2>
+            </div><button class="close" data-close="rsvp-modal" aria-label="Đóng">×</button>
+        </div>
+        <p class="modal-info" id="rsvp-intro">Với thiệp chung, hãy sao chép lời xác nhận và gửi trực tiếp cho Hưng.</p>
+        <form id="rsvp-form"><label for="rsvp-name">Tên của bạn</label><input required maxlength="80" id="rsvp-name">
+            <fieldset>
+                <legend>Bạn có thể tham dự?</legend><label class="radio-option"><input type="radio" name="attend"
+                        value="Mình sẽ tham dự." checked> Mình sẽ tham dự</label><label class="radio-option"><input
+                        type="radio" name="attend" value="Mình chưa chắc chắn."> Chưa chắc chắn</label><label
+                    class="radio-option"><input type="radio" name="attend" value="Mình không thể tham dự."> Không thể
+                    tham dự</label>
+            </fieldset><label for="rsvp-wish">Lời nhắn riêng cho Hưng</label><textarea id="rsvp-wish" maxlength="400" rows="3"
+                placeholder="Gửi đến Hưng..."></textarea><button class="main-button" id="rsvp-submit" type="submit">Soạn
+                lời xác nhận</button>
+        </form>
+        <div id="rsvp-result" class="result" hidden><textarea readonly rows="4" id="rsvp-copy"
+                aria-label="Lời xác nhận"></textarea><button class="small-button" id="copy-rsvp">Sao chép lời xác
+                nhận</button></div>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="fallback.js?v=5.2.0"></script>
+    <script>window.startLumenFallback();</script>
+    <script src="app.js?v=5.2.1"></script>
+</body>
+
+</html>
